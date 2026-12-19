@@ -1,8 +1,9 @@
-"""Tkinter desktop workbench: nine practical evaluation workflows."""
+"""Tkinter desktop workbench with evaluation history."""
 import json
 import tkinter as tk
 from tkinter import messagebox, ttk
 from . import core
+from .storage import RunStore
 
 EXAMPLES = {
     "Annotation": {"text": "I was charged twice for my subscription invoice."},
@@ -41,7 +42,7 @@ RUNNERS = {
 
 class SignalBenchApp:
     def __init__(self, root):
-        self.root = root
+        self.root, self.store = root, RunStore()
         root.title("SignalBench — AI Data Quality Workbench")
         root.geometry("1050x700")
         root.minsize(820, 540)
@@ -54,6 +55,7 @@ class SignalBenchApp:
         self.inputs, self.outputs = {}, {}
         for name in RUNNERS:
             self._add_tab(name)
+        self._add_history_tab()
 
     def _add_tab(self, name):
         frame = ttk.Frame(self.tabs, padding=10)
@@ -71,6 +73,23 @@ class SignalBenchApp:
         result.pack(fill="both", expand=True, pady=5)
         self.inputs[name], self.outputs[name] = source, result
 
+    def _add_history_tab(self):
+        frame = ttk.Frame(self.tabs, padding=10)
+        self.tabs.add(frame, text="Run History")
+        ttk.Label(frame, text="Recent local evaluations", font=("Segoe UI", 12, "bold")).pack(anchor="w")
+        ttk.Button(frame, text="Refresh", command=self._refresh_history).pack(anchor="w", pady=6)
+        self.history = tk.Text(frame, wrap="word", font=("Consolas", 10), state="disabled")
+        self.history.pack(fill="both", expand=True)
+        self._refresh_history()
+
+    def _refresh_history(self):
+        rows = self.store.list(50)
+        text = "\n\n".join(f"#{r['id']}  {r['created_at']}\n{r['workflow']}\n{json.dumps(r['result'], ensure_ascii=False)}" for r in rows)
+        self.history.configure(state="normal")
+        self.history.delete("1.0", "end")
+        self.history.insert("1.0", text or "No evaluations saved yet.")
+        self.history.configure(state="disabled")
+
     def _load(self, name):
         widget = self.inputs[name]
         widget.delete("1.0", "end")
@@ -80,6 +99,8 @@ class SignalBenchApp:
         try:
             payload = json.loads(self.inputs[name].get("1.0", "end"))
             output_data = RUNNERS[name](payload)
+            run_id = self.store.add(name, payload, output_data)
+            output_data = {**output_data, "run_id": run_id}
         except (ValueError, KeyError, TypeError) as exc:
             messagebox.showerror("Evaluation error", str(exc))
             return
