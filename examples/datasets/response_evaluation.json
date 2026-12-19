@@ -1,0 +1,7 @@
+{
+  "prompt": "How do I reset my account password?",
+  "response": "Open Settings, select Security, and choose Reset password.",
+  "reference_terms": ["Settings", "Security", "Reset password"],
+  "prohibited_terms": ["share your password"],
+  "min_words": 5
+}
