@@ -6,7 +6,7 @@
 
 SignalBench brings practical AI data-quality workflows into one desktop workbench and exposes common checks through a Python API.
 
-> **Hardware note:** The deterministic core and included examples are designed for 8 GB RAM laptops. Core workflows do not require a local language model. Optional LLM inference has separate memory requirements.
+> **Hardware note:** The deterministic core and included examples are designed for 8 GB RAM laptops. Core workflows do not require a local language model. Optional local LLM integration uses an Ollama service and adds model-specific memory requirements.
 
 ## What it demonstrates
 
@@ -21,6 +21,7 @@ SignalBench brings practical AI data-quality workflows into one desktop workbenc
 | Workflow automation | Apply allow-listed ticket routing and priority rules |
 | Analytics | Summarise review outcomes and score distributions |
 | ML development | Train and evaluate a compact Naive Bayes text classifier |
+| Local AI | Optional Ollama connector for a model hosted on the same laptop |
 
 The supplied datasets are synthetic portfolio examples. Keyword moderation and lexical response scoring are transparent baselines, not production policy decisions. Speech QA checks existing transcripts; it does not perform speech recognition.
 
@@ -68,6 +69,24 @@ signalbench demo
 pytest -q
 ```
 
+## Optional local model
+
+Install [Ollama](https://ollama.com/) separately and download a compact model that fits the laptop's available memory. Start Ollama before calling the endpoint. The deterministic evaluation tools do not depend on Ollama.
+
+```bash
+ollama pull gemma3:1b
+```
+
+Example local-model request:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/local-model/chat \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gemma3:1b","prompt":"Summarise the purpose of data annotation in two sentences."}'
+```
+
+The API calls Ollama at `127.0.0.1:11434` by default. Override the service address with `OLLAMA_BASE_URL`.
+
 ## API endpoints
 
 | Method | Endpoint | Purpose |
@@ -86,6 +105,7 @@ pytest -q
 | POST | `/v1/analytics/summary` | Summarise score records |
 | POST | `/v1/ml/train` | Train the in-memory Naive Bayes baseline |
 | POST | `/v1/ml/predict` | Predict with the trained baseline |
+| POST | `/v1/local-model/chat` | Call a model through local Ollama |
 
 Example response evaluation:
 
@@ -121,6 +141,7 @@ SignalBench/
 7. Start the API and submit a response using Swagger UI.
 8. Train the ML baseline and evaluate its predictions.
 9. Show the run-history screen, test suite and GitHub Actions workflow.
+10. When available, demonstrate a compact local model through the Ollama connector.
 
 See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -128,9 +149,10 @@ See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) and [docs/ARCHITECTURE.md](docs/A
 
 - Python for shared evaluation logic.
 - Tkinter for the lightweight desktop interface.
-- FastAPI for the REST API and automatic OpenAPI docs.
+- FastAPI for REST APIs and automatic OpenAPI docs.
 - SQLite for persistent local evaluation history.
 - Standard-library Naive Bayes baseline to keep memory use low.
+- Optional Ollama adapter for local inference; no cloud AI API is required.
 
 ## Responsible use and limitations
 
