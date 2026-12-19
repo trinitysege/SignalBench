@@ -1,0 +1,12 @@
+{
+  "group_field": "group_id",
+  "near_duplicate_threshold": 0.9,
+  "train_records": [
+    {"record_id":"tr1","group_id":"customer-a","text":"invoice payment details missing","label":"billing"},
+    {"record_id":"tr2","group_id":"customer-b","text":"cannot reset account password","label":"account"}
+  ],
+  "test_records": [
+    {"record_id":"te1","group_id":"customer-c","text":"software application crash report","label":"technical"},
+    {"record_id":"te2","group_id":"customer-d","text":"parcel delivery tracking status","label":"delivery"}
+  ]
+}

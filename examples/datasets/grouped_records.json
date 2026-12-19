@@ -1,0 +1,17 @@
+{
+  "records": [
+    {"record_id":"r1","group_id":"c1","text":"invoice payment refund request","label":"billing"},
+    {"record_id":"r2","group_id":"c1","text":"duplicate invoice charge request","label":"billing"},
+    {"record_id":"r3","group_id":"c2","text":"reset password login issue","label":"account"},
+    {"record_id":"r4","group_id":"c2","text":"account access credentials locked","label":"account"},
+    {"record_id":"r5","group_id":"c3","text":"application error crash bug","label":"technical"},
+    {"record_id":"r6","group_id":"c3","text":"software update error report","label":"technical"},
+    {"record_id":"r7","group_id":"c4","text":"shipment tracking delivery delay","label":"delivery"},
+    {"record_id":"r8","group_id":"c4","text":"courier package not delivered","label":"delivery"},
+    {"record_id":"r9","group_id":"c5","text":"refund billing statement query","label":"billing"},
+    {"record_id":"r10","group_id":"c6","text":"profile login account recovery","label":"account"}
+  ],
+  "test_fraction": 0.3,
+  "seed": 42,
+  "group_field": "group_id"
+}

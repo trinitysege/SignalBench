@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "signalbench"
-version = "0.2.0"
-description = "8 GB RAM-friendly AI data quality, measurement and reproducible evaluation workbench"
+version = "0.3.0"
+description = "8 GB RAM-friendly AI data quality, measurement, adjudication and reproducible evaluation workbench"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}

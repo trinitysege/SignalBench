@@ -1,14 +1,13 @@
 # Development record
 
-## 2026-12-19 — measurement and reproducibility milestone
+## 2026-12-19 — 0.3.0 development milestone
 
-This published milestone adds:
+This milestone introduces:
+- Desktop interfaces for agreement measurement, model benchmarking and human adjudication.
+- Nominal/weighted Cohen's kappa, Fleiss' kappa, category prevalence and macro-F1 bootstrap intervals.
+- Group-aware train/test splitting and dataset leakage diagnostics.
+- Annotation disagreement queue and reasoned adjudication history.
+- SQLite migrations, write serialization, retention/deletion controls and privacy-aware event logging.
+- Cross-platform CI, wheel/source packaging checks and a tag-triggered release workflow.
 
-- Nominal inter-annotator agreement (Cohen's kappa and Fleiss' kappa).
-- Wilson intervals and detailed class-level classification metrics.
-- A deterministic Naive Bayes benchmark compared with a majority baseline.
-- Dataset/configuration fingerprints, immutable version enforcement and SQLite experiment records.
-- API/CLI access, synthetic fixtures, property-based tests and a local performance microbenchmark.
-- Contribution, roadmap, benchmark methodology and outreach documentation.
-
-This note does not imply earlier development activity or external adoption. Performance results must be generated in the target environment; no universal throughput claim is made.
+The note records repository changes only; it does not imply prior development activity or external adoption. Performance values must be measured in the target environment and are not claimed here.

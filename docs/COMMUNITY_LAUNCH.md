@@ -1,50 +1,50 @@
 # SignalBench community review and launch kit
 
-This is an outreach kit, not evidence that the project has received endorsements, users, stars or external review.
+This is a request for technical feedback, not evidence of endorsements, users, stars or third-party validation.
 
-## What to ask reviewers to examine
+## What reviewers can examine
 
-1. Are Cohen's and Fleiss' kappa implementations appropriate for nominal ratings and documented edge cases?
-2. Are classification metrics and Wilson intervals calculated and labelled appropriately?
-3. Is the caller-supplied holdout protocol clear enough to avoid accidental leakage?
-4. Is dataset-version immutability understandable and useful?
-5. Does the 8 GB RAM baseline remain realistic for the included fixtures and runner?
+1. Compare nominal and weighted Cohen's kappa against reference test vectors.
+2. Check Fleiss' kappa and category prevalence handling.
+3. Review group-aware split diagnostics and possible leakage edge cases.
+4. Review adjudication history and deletion behaviour.
+5. Inspect SQLite migrations and API request limits.
+6. Verify cross-platform installation and packaged wheel behaviour.
 
-Ask reviewers to open an issue with the edge case, expected result, actual result and reference.
+Please submit reproducible examples, expected outputs and references. Use synthetic or publishable data only.
 
 ## Suggested LinkedIn post
 
-> I have been developing SignalBench, a lightweight Python workbench for AI data quality and evaluation.
+> I have been building SignalBench, a lightweight Python workbench for AI data quality and evaluation.
 >
-> It brings annotation support, response and search evaluation, speech transcript QA, moderation triage and workflow checks into one desktop app and REST API.
+> The latest milestone connects annotation agreement, human adjudication, group-aware dataset validation and reproducible model benchmarking in one desktop application and REST API.
 >
-> The latest milestone adds Cohen's and Fleiss' kappa, per-class classification metrics, a Naive Bayes-versus-majority benchmark, immutable dataset versions and a local experiment registry.
+> It includes nominal and weighted Cohen's kappa, Fleiss' kappa, per-class classification metrics, bootstrap intervals, group-aware splits, a Naive Bayes-versus-majority baseline and an experiment registry.
 >
-> I am looking for constructive technical feedback, especially on the agreement metrics, benchmark protocol and keeping the core usable on an 8 GB RAM laptop.
+> I am looking for technical feedback on the statistical definitions, split-integrity checks and the trade-offs of keeping the application usable on an 8 GB RAM laptop.
 >
 > Code, tests and limitations: https://github.com/trinitysege/SignalBench
 >
-> The included datasets are synthetic demonstrations, not evidence of production performance.
+> The included examples are synthetic. I am looking for critique and reproducible test cases, not endorsements.
 
 ## Suggested developer-community post
 
-> **Project feedback request: lightweight AI data-quality and evaluation workbench**
+> **Technical review request: lightweight annotation QA and reproducible evaluation workbench**
 >
-> SignalBench is a Python desktop/API project exploring annotation QA, response evaluation, search metrics and workflow review. The latest milestone adds Cohen's/Fleiss' kappa, classification reports, a reproducible Naive Bayes baseline benchmark and immutable local dataset versions.
+> SignalBench is a Python desktop/API project combining agreement measurement, adjudication, group-aware dataset validation and baseline benchmarking. It includes weighted Cohen's kappa, Fleiss' kappa, macro-F1 bootstrap intervals and an experiment registry.
 >
-> I would value review of the statistical definitions and reproducibility design. Implementation, tests and benchmark protocol: https://github.com/trinitysege/SignalBench
+> I would value review of the metric implementation, dataset split checks and API/storage design. Source, test suite and protocol: https://github.com/trinitysege/SignalBench
 >
-> The fixtures are synthetic. I am looking for technical critique, not endorsements.
+> Sample datasets are synthetic; I am inviting technical critique rather than asking for stars.
 
-## Ethical outreach checklist
+## Ethical outreach
 
-- Contact people or communities where project feedback is relevant and permitted.
-- Personalize the request and be specific about what should be reviewed.
-- Follow community self-promotion rules.
+- Contact communities where the topic is relevant and feedback requests are allowed.
+- Personalize the request and ask specific technical questions.
 - Do not mass-message strangers or ask for stars as a substitute for review.
-- Thank reviewers and document changes.
-- Never claim a person is a user, contributor or endorser without consent and actual participation.
+- Thank reviewers and document accepted/rejected suggestions.
+- Never describe someone as a user, contributor or endorser without actual participation and permission.
 
 ## Release discipline
 
-For each meaningful release, publish version, date, changes, test matrix, limitations and upgrade notes. Do not manufacture a backdated commit history or claim continuous development that cannot be verified.
+Publish the test matrix, build results, limitations and performance evidence with each release. Keep the commit history genuine. The tagged Release workflow creates a GitHub Release and attaches source/wheel distributions when a maintainer pushes a version tag after merge.

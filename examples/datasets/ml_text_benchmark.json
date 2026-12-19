@@ -4,25 +4,27 @@
   "config": {
     "description": "Small synthetic illustration for the CLI benchmark",
     "split_policy": "fixed_caller_supplied_holdout",
-    "text_normalization": "lowercase_tokenization_in_classifier"
+    "text_normalization": "lowercase_tokenization_in_classifier",
+    "bootstrap_iterations": 300,
+    "bootstrap_seed": 42
   },
   "train_records": [
-    {"text": "invoice payment refund charge", "label": "billing"},
-    {"text": "refund an invoice payment", "label": "billing"},
-    {"text": "subscription charge on my card", "label": "billing"},
-    {"text": "reset password login account", "label": "account"},
-    {"text": "account login credentials locked", "label": "account"},
-    {"text": "cannot sign in to profile", "label": "account"},
-    {"text": "application error crash bug", "label": "technical"},
-    {"text": "software error after update", "label": "technical"},
-    {"text": "app is broken and crashes", "label": "technical"}
+    {"text": "invoice payment refund charge", "label": "billing", "group_id": "train-customer-01"},
+    {"text": "refund an invoice payment", "label": "billing", "group_id": "train-customer-02"},
+    {"text": "subscription charge on my card", "label": "billing", "group_id": "train-customer-03"},
+    {"text": "reset password login account", "label": "account", "group_id": "train-customer-04"},
+    {"text": "account login credentials locked", "label": "account", "group_id": "train-customer-05"},
+    {"text": "cannot sign in to profile", "label": "account", "group_id": "train-customer-06"},
+    {"text": "application error crash bug", "label": "technical", "group_id": "train-customer-07"},
+    {"text": "software error after update", "label": "technical", "group_id": "train-customer-08"},
+    {"text": "app is broken and crashes", "label": "technical", "group_id": "train-customer-09"}
   ],
   "test_records": [
-    {"text": "please refund this invoice", "label": "billing"},
-    {"text": "why is my subscription charge repeated", "label": "billing"},
-    {"text": "help reset my account password", "label": "account"},
-    {"text": "I cannot login to my account", "label": "account"},
-    {"text": "the application crashes with an error", "label": "technical"},
-    {"text": "there is a bug in the software", "label": "technical"}
+    {"text": "please refund this invoice", "label": "billing", "group_id": "test-customer-10"},
+    {"text": "why is my subscription charge repeated", "label": "billing", "group_id": "test-customer-11"},
+    {"text": "help reset my account password", "label": "account", "group_id": "test-customer-12"},
+    {"text": "I cannot login to my account", "label": "account", "group_id": "test-customer-13"},
+    {"text": "the application crashes with an error", "label": "technical", "group_id": "test-customer-14"},
+    {"text": "there is a bug in the software", "label": "technical", "group_id": "test-customer-15"}
   ]
 }

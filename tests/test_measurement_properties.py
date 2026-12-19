@@ -1,7 +1,9 @@
 """Property-based invariants for statistical metrics."""
 from hypothesis import given, settings, strategies as st
 
-from signalbench.measurement import classification_report, cohens_kappa, fleiss_kappa
+from signalbench.measurement import (
+    bootstrap_macro_f1_interval, classification_report, cohens_kappa, fleiss_kappa
+)
 
 
 @st.composite
@@ -21,6 +23,18 @@ def test_cohen_kappa_is_bounded(data):
 
 @given(paired_labels())
 @settings(max_examples=80, deadline=None)
+def test_weighted_kappa_is_bounded(data):
+    actual, predicted = data
+    observed = set(actual) | set(predicted)
+    ordered = [label for label in ["a", "b", "c"] if label in observed]
+    if len(ordered) >= 2:
+        for weight in ("linear", "quadratic"):
+            value = cohens_kappa(actual, predicted, weight, ordered)["value"]
+            assert -1.0 <= value <= 1.0
+
+
+@given(paired_labels())
+@settings(max_examples=80, deadline=None)
 def test_classification_metrics_are_probabilities(data):
     actual, predicted = data
     report = classification_report(actual, predicted)
@@ -35,3 +49,11 @@ def test_classification_metrics_are_probabilities(data):
 def test_fleiss_kappa_is_bounded(ratings):
     value = fleiss_kappa(ratings)["value"]
     assert -1.0 <= value <= 1.0
+
+
+@given(paired_labels())
+@settings(max_examples=20, deadline=None)
+def test_bootstrap_macro_f1_interval_is_bounded(data):
+    actual, predicted = data
+    result = bootstrap_macro_f1_interval(actual, predicted, iterations=100, seed=19)
+    assert 0.0 <= result["lower"] <= result["upper"] <= 1.0
