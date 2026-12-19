@@ -1,0 +1,28 @@
+{
+  "dataset_name": "synthetic_support_intents",
+  "dataset_version": "1.0.0",
+  "config": {
+    "description": "Small synthetic illustration for the CLI benchmark",
+    "split_policy": "fixed_caller_supplied_holdout",
+    "text_normalization": "lowercase_tokenization_in_classifier"
+  },
+  "train_records": [
+    {"text": "invoice payment refund charge", "label": "billing"},
+    {"text": "refund an invoice payment", "label": "billing"},
+    {"text": "subscription charge on my card", "label": "billing"},
+    {"text": "reset password login account", "label": "account"},
+    {"text": "account login credentials locked", "label": "account"},
+    {"text": "cannot sign in to profile", "label": "account"},
+    {"text": "application error crash bug", "label": "technical"},
+    {"text": "software error after update", "label": "technical"},
+    {"text": "app is broken and crashes", "label": "technical"}
+  ],
+  "test_records": [
+    {"text": "please refund this invoice", "label": "billing"},
+    {"text": "why is my subscription charge repeated", "label": "billing"},
+    {"text": "help reset my account password", "label": "account"},
+    {"text": "I cannot login to my account", "label": "account"},
+    {"text": "the application crashes with an error", "label": "technical"},
+    {"text": "there is a bug in the software", "label": "technical"}
+  ]
+}

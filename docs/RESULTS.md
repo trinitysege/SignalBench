@@ -1,19 +1,29 @@
-# Sample evaluation notes
+# Evaluation and measurement notes
 
-All values are generated from synthetic portfolio examples. They demonstrate how metrics are calculated; they are not claims about production performance.
+All committed examples are synthetic portfolio fixtures. Their results demonstrate calculations and software behaviour; they are not claims about production accuracy, annotation quality or business performance.
 
 ## Search ranking
 
-The sample query has relevance grades 3, 0, 2 and 1. At k=3, two retrieved results are relevant, so Precision@3 is 2/3. The first relevant result is at rank 1, giving MRR=1.0. nDCG discounts relevant results according to rank.
+The search evaluator calculates Precision@k, Recall@k, MRR and nDCG@k from labelled relevance grades. Results depend on the quality and consistency of the relevance judgements supplied.
 
-## Response evaluation
+## Annotation agreement
 
-The evaluator reports weighted prompt overlap, reference-term coverage, minimum-length adequacy and prohibited phrase checks. Weights are visible in `core.py`; use a documented rubric and validation set before changing them.
+The measurement module reports Cohen's kappa for two annotators and Fleiss' kappa for a fixed number of annotators per item. Raw agreement is also shown because kappa can be sensitive to class prevalence and marginal distributions. The implementation is nominal, not weighted ordinal agreement.
 
-## Moderation triage
+## Classification benchmark
 
-The included keyword lexicon catches a few explicit sample phrases. It is intentionally small and cannot reliably infer context, intent, sarcasm or emerging harmful language. It must not be used as an autonomous production moderation policy.
+Run `signalbench benchmark examples/datasets/ml_text_benchmark.json`. The benchmark reports Naive Bayes beside a majority baseline, per-class precision/recall/F1, macro/weighted averages, a confusion matrix and a Wilson interval for accuracy. The split is caller-supplied; exact text overlap is checked, but representativeness and leakage-free entity splitting are not certified.
+
+Do not quote synthetic benchmark metrics as real-world performance. A credible evaluation needs representative data, independent labels, documented split design, appropriate baselines and subgroup-error review.
+
+## Performance
+
+Run `python scripts/benchmark_core.py --sizes 100 1000 5000` to measure response-evaluation throughput and peak traced Python allocations in the current environment. Compare results only when hardware, runtime and workload are documented.
+
+## Moderation and responsible use
+
+The keyword lexicon catches a few explicit sample phrases. It cannot reliably infer context, intent, sarcasm or emerging harmful language. It must not be used as an autonomous production moderation policy.
 
 ## ML baseline
 
-The included Naive Bayes classifier demonstrates a simple, interpretable supervised text-classification workflow. The train/test records are synthetic and deliberately small. A real assessment should use a larger, representative, stratified dataset and report per-class precision, recall and F1, plus confusion matrices.
+Naive Bayes is an educational CPU-friendly baseline, not a production decision system. Human review remains necessary for consequential outcomes.

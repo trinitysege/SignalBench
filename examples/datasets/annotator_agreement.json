@@ -1,0 +1,4 @@
+{
+  "rater_a": ["billing", "account", "technical", "billing", "delivery", "account", "technical", "billing", "delivery", "account", "billing", "technical"],
+  "rater_b": ["billing", "account", "technical", "billing", "delivery", "billing", "technical", "billing", "delivery", "account", "billing", "technical"]
+}

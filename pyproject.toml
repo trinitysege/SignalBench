@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "signalbench"
-version = "0.1.0"
-description = "8 GB RAM-friendly AI data quality and evaluation workbench"
+version = "0.2.0"
+description = "8 GB RAM-friendly AI data quality, measurement and reproducible evaluation workbench"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -13,7 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 api = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
-dev = ["pytest>=8.0", "httpx>=0.27"]
+dev = ["pytest>=8.0", "httpx>=0.27", "hypothesis>=6.98"]
 
 [project.scripts]
 signalbench = "signalbench.__main__:main"

@@ -1,35 +1,29 @@
 # SignalBench
 
-**A lightweight, 8 GB RAM-friendly Python desktop application and REST API for AI data annotation, LLM response evaluation, search relevance, speech-transcript QA, content moderation, chatbot testing, workflow automation, analytics and machine-learning baselines.**
+**A lightweight, reproducible AI data-quality and evaluation workbench for annotation QA, human review and Python tooling.**
 
 ![SignalBench desktop application running](docs/screenshots/signalbench-desktop.webp)
 
 *Actual desktop application screenshot captured from the running SignalBench Tkinter workbench.*
 
-SignalBench brings practical AI data-quality workflows into one desktop workbench and exposes common checks through a Python API.
+SignalBench combines practical review workflows in one 8 GB RAM-friendly Python desktop app and REST API. The deterministic core runs without a local LLM or GPU; optional Ollama inference is separate.
 
-> **Hardware note:** The deterministic core and included examples are designed for 8 GB RAM laptops. Core workflows do not require a local language model. Optional local LLM integration uses an Ollama service and adds model-specific memory requirements.
+## What makes this more than a collection of demos?
 
-## What it demonstrates
+SignalBench now includes a shared evaluation core plus a measurement and experiment layer:
 
-| Area | Practical workflow |
-|---|---|
-| Data annotation | Label support tickets, validate categories and compare with reference labels |
-| AI response evaluation | Score generated answers against prompts, reference terms and prohibited content |
-| Search relevance | Calculate Precision@k, Recall@k, MRR and nDCG@k |
-| Speech annotation QA | Validate transcript segments, speaker IDs and timestamp ordering |
-| Content moderation | Flag text using transparent keyword rules for human review |
-| Chatbot testing | Run required phrase, forbidden phrase and response-length regression checks |
-| Workflow automation | Apply allow-listed ticket routing and priority rules |
-| Analytics | Summarise review outcomes and score distributions |
-| ML development | Train and evaluate a compact Naive Bayes text classifier |
-| Local AI | Optional Ollama connector for a model hosted on the same laptop |
-
-The supplied datasets are synthetic portfolio examples. Keyword moderation and lexical response scoring are transparent baselines, not production policy decisions. Speech QA checks existing transcripts; it does not perform speech recognition.
+- **Annotation agreement:** Cohen's kappa for two raters and Fleiss' kappa for fixed-size multi-rater panels.
+- **Statistical context:** raw agreement, chance-expected agreement and Wilson 95% intervals.
+- **Classification evaluation:** per-class precision, recall and F1, macro/weighted averages, confusion matrices and accuracy intervals.
+- **Baseline comparison:** compact multinomial Naive Bayes evaluated against a majority-class baseline.
+- **Reproducibility:** canonical dataset/configuration hashes and content-derived experiment IDs.
+- **Dataset governance:** immutable dataset name/version records and stored train/test snapshots in SQLite.
+- **Experiment history:** queryable local registry and REST API.
+- **Operational workflows:** annotation suggestions, response checks, search ranking metrics, transcript QA, moderation triage, chatbot regression, ticket routing and analytics.
 
 ## Quick start
 
-Requirements: Python 3.10+, 8 GB RAM recommended, and Tk support for the desktop UI.
+Python 3.10+; 8 GB RAM recommended. Tk support is needed for the desktop UI.
 
 ```bash
 git clone https://github.com/trinitysege/SignalBench.git
@@ -37,128 +31,92 @@ cd SignalBench
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate the environment, then:
 
-```powershell
-# Windows PowerShell
+```bash
+# Windows PowerShell activation:
 .venv\Scripts\Activate.ps1
-```
 
-```bash
-# macOS / Linux
-source .venv/bin/activate
-```
+# macOS / Linux activation:
+# source .venv/bin/activate
 
-Install and launch:
-
-```bash
 pip install -e ".[api,dev]"
 signalbench desktop
 ```
 
-Start the API:
+Run tests and the example CLI workflows:
+
+```bash
+pytest -q
+signalbench agreement-cohen examples/datasets/annotator_agreement.json
+signalbench agreement-fleiss examples/datasets/fleiss_agreement.json
+signalbench benchmark examples/datasets/ml_text_benchmark.json
+python scripts/benchmark_core.py --sizes 100 1000 5000
+```
+
+## Reproducible evaluation example
+
+The benchmark expects an explicit training split and holdout split. It does not silently randomize the data.
+
+```bash
+signalbench benchmark examples/datasets/ml_text_benchmark.json
+```
+
+It reports Naive Bayes and majority-baseline results, per-class precision/recall/F1, macro and weighted averages, confusion matrix, Wilson accuracy interval, exact text-overlap warnings, dataset/configuration hashes and a stable experiment ID.
+
+The example data is synthetic and intentionally small. It demonstrates the workflow, not real-world predictive performance. Review [the benchmark protocol](docs/BENCHMARK_PROTOCOL.md) before using real datasets.
+
+## API
+
+Start the local API:
 
 ```bash
 signalbench api
 ```
 
-Open http://127.0.0.1:8000/docs for interactive API documentation.
-
-Run the demo and tests:
-
-```bash
-signalbench demo
-pytest -q
-```
-
-## Optional local model
-
-Install [Ollama](https://ollama.com/) separately and download a compact model that fits the laptop's available memory. Start Ollama before calling the endpoint. The deterministic evaluation tools do not depend on Ollama.
-
-```bash
-ollama pull gemma3:1b
-```
-
-Example local-model request:
-
-```bash
-curl -X POST http://127.0.0.1:8000/v1/local-model/chat \
-  -H "Content-Type: application/json" \
-  -d '{"model":"gemma3:1b","prompt":"Summarise the purpose of data annotation in two sentences."}'
-```
-
-The API calls Ollama at `127.0.0.1:11434` by default. Override the service address with `OLLAMA_BASE_URL`.
-
-## API endpoints
+Open http://127.0.0.1:8000/docs.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/health` | Service health |
-| GET | `/v1/runs` | Read recent local evaluation runs |
-| GET | `/v1/runs/summary` | Summarise run counts by workflow |
-| POST | `/v1/annotation/suggest` | Suggest a label for text |
+| POST | `/v1/measurement/agreement/cohen` | Two-rater nominal agreement |
+| POST | `/v1/measurement/agreement/fleiss` | Multi-rater nominal agreement |
+| POST | `/v1/benchmark/naive-bayes` | Reproducible model/baseline comparison |
+| GET | `/v1/experiments` | List stored experiments |
+| GET | `/v1/experiments/{experiment_id}` | Retrieve experiment result |
+| GET | `/v1/datasets/versions` | List immutable dataset versions |
 | POST | `/v1/responses/evaluate` | Evaluate one AI response |
-| POST | `/v1/responses/evaluate-batch` | Evaluate a batch of responses |
-| POST | `/v1/search/evaluate` | Calculate search ranking metrics |
-| POST | `/v1/speech/check` | Validate transcript segments |
-| POST | `/v1/moderation/scan` | Flag content for moderation review |
-| POST | `/v1/chatbot/test` | Run chatbot regression assertions |
-| POST | `/v1/workflows/route` | Apply safe ticket routing |
-| POST | `/v1/analytics/summary` | Summarise score records |
-| POST | `/v1/ml/train` | Train the in-memory Naive Bayes baseline |
-| POST | `/v1/ml/predict` | Predict with the trained baseline |
-| POST | `/v1/local-model/chat` | Call a model through local Ollama |
+| POST | `/v1/search/evaluate` | Precision@k, Recall@k, MRR and nDCG@k |
+| GET | `/v1/runs` | Recent local workflow runs |
 
-Example response evaluation:
+Completed runs and experiment snapshots are stored in `~/.signalbench/runs.sqlite3`; override with `SIGNALBENCH_DB_PATH`. The database can contain submitted text and labels: protect it as sensitive data. The API binds to localhost by default. Do not expose it to untrusted networks without authentication, request limits and TLS.
 
-```bash
-curl -X POST http://127.0.0.1:8000/v1/responses/evaluate \
-  -H "Content-Type: application/json" \
-  -d '{"prompt":"How do I reset my password?","response":"Open Settings and select Security.","reference_terms":["Settings","Security"]}'
-```
+## Architecture and engineering evidence
 
-Completed API and desktop runs are saved to a local SQLite database at `~/.signalbench/runs.sqlite3`; override the location with `SIGNALBENCH_DB_PATH`. The API's run-history endpoints return submitted input and output data. Treat the database as potentially sensitive. The API binds to localhost by default; do not expose it to an untrusted network without authentication, request limits and TLS.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Benchmark protocol and metric assumptions](docs/BENCHMARK_PROTOCOL.md)
+- [Sample results and limitations](docs/RESULTS.md)
+- [Employer demonstration script](docs/DEMO_SCRIPT.md)
+- [Development roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Community review and launch kit](docs/COMMUNITY_LAUNCH.md)
 
-## Repository layout
+## Resource and performance notes
 
-```text
-SignalBench/
-├── .github/workflows/     # CI and CodeQL
-├── docs/                  # Architecture and employer demo guide
-├── examples/datasets/     # Synthetic task datasets
-├── src/signalbench/       # Core, API, desktop UI, storage and CLI
-├── tests/                 # Automated tests
-├── pyproject.toml
-└── README.md
-```
+The deterministic core uses standard-library Python and small payloads. Run the included microbenchmark in your target environment to measure throughput and traced Python allocations. It is a single-process microbenchmark, not a production load test; no universal performance claim is made.
 
-## Employer demonstration
-
-1. Launch the desktop app and explain the shared evaluation core.
-2. Run the annotation example and review the suggested category.
-3. Evaluate an AI response and explain score dimensions and flags.
-4. Calculate search relevance metrics for a ranked result list.
-5. Run transcript timestamp and speaker checks.
-6. Review moderation triage output and the human-review notice.
-7. Start the API and submit a response using Swagger UI.
-8. Train the ML baseline and evaluate its predictions.
-9. Show the run-history screen, test suite and GitHub Actions workflow.
-10. When available, demonstrate a compact local model through the Ollama connector.
-
-See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Technical choices
-
-- Python for shared evaluation logic.
-- Tkinter for the lightweight desktop interface.
-- FastAPI for REST APIs and automatic OpenAPI docs.
-- SQLite for persistent local evaluation history.
-- Standard-library Naive Bayes baseline to keep memory use low.
-- Optional Ollama adapter for local inference; no cloud AI API is required.
+Optional local LLM inference uses Ollama and has separate model-specific memory requirements. It is not required for ordinary workflows.
 
 ## Responsible use and limitations
 
-Metrics depend on labelled data quality. Keyword moderation can miss context, misspellings and new abusive terms. Text overlap is not proof of factual correctness. Search ranking metrics require reliable relevance judgements. The Naive Bayes classifier is an educational baseline, not a production moderation system. Human review is required for consequential decisions.
+- Agreement functions support nominal labels; weighted ordinal kappa is not implemented.
+- Kappa is sensitive to category prevalence; interpret alongside raw agreement and category distributions.
+- Benchmark splits are caller-supplied. Exact text overlap is checked, but entity-level leakage and representativeness require human review.
+- Naive Bayes is an educational baseline, not a production classifier.
+- Keyword moderation and lexical response scoring are heuristics, not semantic truth or production policy.
+- Speech QA checks existing transcripts; it does not perform speech recognition.
+- Sample datasets are synthetic. Do not present their scores as evidence of production quality.
+- Human review remains necessary for consequential decisions.
 
 ## License
 

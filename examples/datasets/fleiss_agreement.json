@@ -1,0 +1,12 @@
+{
+  "ratings": [
+    ["pass", "pass", "pass"],
+    ["review", "review", "pass"],
+    ["pass", "pass", "pass"],
+    ["fail", "fail", "review"],
+    ["review", "review", "review"],
+    ["pass", "review", "pass"],
+    ["fail", "fail", "fail"],
+    ["pass", "pass", "review"]
+  ]
+}
