@@ -2,7 +2,9 @@
 
 **A lightweight, 8 GB RAM-friendly Python desktop application and REST API for AI data annotation, LLM response evaluation, search relevance, speech-transcript QA, content moderation, chatbot testing, workflow automation, analytics and machine-learning baselines.**
 
-![SignalBench preview](docs/screenshots/signalbench-preview.svg)
+![SignalBench desktop application running](docs/screenshots/signalbench-desktop.webp)
+
+*Actual desktop application screenshot captured from the running SignalBench Tkinter workbench.*
 
 SignalBench brings practical AI data-quality workflows into one desktop workbench and exposes common checks through a Python API.
 
