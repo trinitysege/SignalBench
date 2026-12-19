@@ -1,0 +1,9 @@
+text,label
+"invoice refund payment charge",billing
+"subscription renewal and invoice",billing
+"password login account locked",account
+"reset account sign in password",account
+"app crash error loading",technical
+"bug and broken application",technical
+"delivery tracking package missing",delivery
+"shipment courier status",delivery
