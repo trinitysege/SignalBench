@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 from . import core
 from .storage import RunStore
+from .local_model import chat as local_chat
 
 app = FastAPI(title="SignalBench API", version="0.1.0",
               description="Local AI data annotation and evaluation workflows")
@@ -16,35 +17,32 @@ class ResponseRequest(BaseModel):
     reference_terms: list[str] = Field(default_factory=list)
     prohibited_terms: list[str] = Field(default_factory=list)
     min_words: int = 5
-
 class SearchRequest(BaseModel):
     results: list[dict[str, Any]]
     k: int = 5
-
 class SpeechRequest(BaseModel):
     segments: list[dict[str, Any]]
-
 class TextRequest(BaseModel):
     text: str
-
 class ChatbotRequest(BaseModel):
     response: str
     required: list[str] = Field(default_factory=list)
     forbidden: list[str] = Field(default_factory=list)
     max_words: int = 200
-
 class TicketRequest(BaseModel):
     ticket: dict[str, Any]
-
 class BatchResponseRequest(BaseModel):
     items: list[ResponseRequest] = Field(max_length=500)
-
 class MLTrainRequest(BaseModel):
     texts: list[str] = Field(min_length=1, max_length=5000)
     labels: list[str] = Field(min_length=1, max_length=5000)
-
 class MLPredictRequest(BaseModel):
     texts: list[str] = Field(min_length=1, max_length=500)
+class LocalChatRequest(BaseModel):
+    model: str
+    prompt: str
+    system: str | None = None
+    timeout: int = Field(default=90, ge=1, le=300)
 
 def _record(workflow: str, request: BaseModel | dict[str, Any], result: dict[str, Any]):
     payload = request.model_dump() if hasattr(request, "model_dump") else request.dict() if hasattr(request, "dict") else request
@@ -128,3 +126,11 @@ def ml_predict(request: MLPredictRequest):
         raise HTTPException(status_code=409, detail="Train the model first using POST /v1/ml/train")
     result = {"predictions": [{"text": text, "label": _classifier.predict(text)} for text in request.texts]}
     return _record("ml_predict", request, result)
+
+@app.post("/v1/local-model/chat")
+def local_model_chat(request: LocalChatRequest):
+    try:
+        result = local_chat(request.model, request.prompt, request.system, request.timeout)
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return _record("local_model_chat", request, result)
