@@ -14,8 +14,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install package
+        run: python -m pip install -e .
       - name: Run deterministic core microbenchmark
-        run: python -m pip install -e . && python scripts/benchmark_core.py --sizes 100 1000 5000 --output benchmark-results.json
+        run: python scripts/benchmark_core.py --sizes 100 1000 5000 --output benchmark-results.json
       - name: Upload measurements
         uses: actions/upload-artifact@v4
         with:

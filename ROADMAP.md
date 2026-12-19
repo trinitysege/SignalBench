@@ -1,41 +1,43 @@
 # SignalBench roadmap
 
-This roadmap describes priorities, not promises or claims that every capability is complete.
+This roadmap records priorities and scope, not promises of production deployment.
 
-## 0.2.0 measurement and reproducibility milestone
+## 0.3.0 — quality measurement and human review
 
-- Cohen's and Fleiss' kappa for nominal annotation labels.
-- Wilson intervals and class-level precision/recall/F1, macro/weighted averages and confusion matrices.
-- Reproducible Naive Bayes benchmark against a majority baseline.
-- Dataset/configuration hashes, deterministic experiment IDs and immutable versions.
-- SQLite experiment registry, API routes, CLI commands and property-based tests.
-- Contributor guidance, benchmark protocol and public issue templates.
+- Desktop Agreement & QA, Benchmark & Experiments and Human Adjudication tabs.
+- Nominal and weighted Cohen's kappa; Fleiss' kappa; prevalence reporting.
+- Wilson accuracy intervals and paired bootstrap intervals for macro-F1.
+- Group-aware train/test splitting and split diagnostics.
+- Annotation disagreement queues, manual adjudication and decision history.
+- SQLite schema versioning, targeted deletion and age-based retention.
+- API request bounds, privacy-aware structured event logging and local-only default.
+- Cross-platform CI, source/wheel packaging verification and tag-triggered release workflow.
 
 ## Next priorities
 
 ### Measurement quality
-- Weighted Cohen's kappa for ordinal labels with explicit weighting schemes.
-- Prevalence-aware agreement summaries.
-- Bootstrap confidence intervals for macro-F1 with bounded runtime and clear methodology.
+- Add independent reference vectors from multiple trusted implementations and published examples.
+- Consider prevalence-aware agreement summaries and weighted Fleiss variants.
+- Add subgroup confidence intervals with explicit sample-size warnings.
 
-### Evaluation depth
-- Search-ranking baseline comparisons on labelled query sets.
-- Per-slice metrics for datasets with appropriate, non-sensitive attributes.
-- Threshold analysis for models exposing calibrated scores.
+### Evaluation integrity
+- Add entity/group metadata policies and time-aware split options where appropriate.
+- Add configurable duplicate-scan budgets and richer near-duplicate review.
+- Add search-ranking benchmark fixtures with documented query-level aggregation.
+
+### Human review
+- Add configurable annotation rubrics and reviewer role permissions if a multi-user deployment is introduced.
+- Add sampling plans for QA review and adjudication workload reports.
+- Add auditable export formats with redaction options.
 
 ### Engineering reliability
-- Database migration/version tests and structured logging.
-- Authentication only if a supported network deployment mode is introduced; localhost remains the safe default.
-- Profile before optimizing hot paths; keep resource benchmarks reproducible.
+- Add SQLite migration tests across each released schema version.
+- Add a bounded background task model only if demonstrated by workload need.
+- Continue measuring memory and latency on an 8 GB RAM laptop before optimizing.
 
-### Open-source collaboration
-- Invite independent technical review of metric definitions and benchmark methodology.
-- Triage issues and document design decisions.
-- Prefer focused PRs and real release notes over artificial commit activity.
-
-## Out of scope for now
+## Out of scope
 
 - Requiring GPU hardware or large local models.
-- Claiming production-grade moderation or semantic factuality scoring from keyword heuristics.
-- Publishing synthetic benchmark numbers as real-world accuracy.
-- Fabricating stars, forks, endorsements, contributors or release activity.
+- Claiming semantic factuality or production-grade moderation from keyword heuristics.
+- Presenting synthetic benchmark values as real-world model performance.
+- Fabricating stars, forks, users, endorsements or contributor activity.

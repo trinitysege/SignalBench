@@ -1,25 +1,23 @@
 # Changelog
 
-Notable changes to SignalBench are documented here. Dates refer to repository publication, not implied earlier development.
-
-## [0.2.0] - 2026-12-19
+## [0.3.0] - 2026-12-19
 
 ### Added
-- Cohen's kappa and Fleiss' kappa for nominal annotation labels.
-- Wilson intervals for raw agreement and classification accuracy.
-- Per-class precision, recall, F1, macro/weighted averages and confusion matrices.
-- Reproducible Naive Bayes benchmark against a majority-class baseline.
-- Canonical dataset/configuration hashes, content-derived experiment IDs and immutable dataset-version checks.
-- SQLite experiment registry and API routes for agreement, benchmark runs, history and dataset versions.
-- CLI commands, synthetic fixtures, Hypothesis property-based tests and local performance microbenchmark.
-- Contributor guide, code of conduct, benchmark protocol, roadmap and community launch kit.
+- Desktop Agreement & QA, Benchmark & Experiments and Human Adjudication workflows with JSON/CSV import and report export.
+- Nominal, linear-weighted and quadratic-weighted Cohen's kappa; Fleiss' kappa and label prevalence.
+- Paired bootstrap confidence intervals for macro-F1.
+- Group-aware deterministic splitting, split validation, group overlap detection and bounded duplicate scans.
+- Annotation disagreement queue, manual adjudication rationale and decision history; one active annotation per item/annotator.
+- SQLite schema version 3 with migrations, unique annotation index, thread-safe write serialisation, targeted deletion and retention purge.
+- API request size/field bounds and privacy-conscious structured event logging.
+- Linux, Windows and macOS CI, source/wheel build checks and tag-triggered release workflow.
 
 ### Changed
-- Updated package/API version to 0.2.0.
-- Bounded selected API request sizes and documented local data handling.
-- Expanded architecture, results and employer demonstration documentation.
+- Updated package and API version to 0.3.0.
+- Updated desktop demo flow, architecture, benchmark protocol and release documentation.
 
 ### Limitations
-- Agreement metrics are nominal; weighted ordinal kappa is not implemented.
-- Benchmark uses caller-supplied holdout split and a small educational Naive Bayes model.
-- Synthetic fixture results are not production performance claims.
+- Group splitting is greedy and does not guarantee perfect class stratification.
+- Near-duplicate scans are bounded; entity/time leakage requires data-specific checks.
+- Bootstrap intervals are unstable on small or imbalanced holdouts.
+- The desktop screenshot currently depicts the earlier core workbench and should be recaptured after launching 0.3.0.

@@ -1,29 +1,33 @@
 # Evaluation and measurement notes
 
-All committed examples are synthetic portfolio fixtures. Their results demonstrate calculations and software behaviour; they are not claims about production accuracy, annotation quality or business performance.
+All committed examples are synthetic portfolio fixtures. They demonstrate calculations and software behaviour, not production accuracy, annotation quality or business performance.
 
-## Search ranking
+## Agreement
 
-The search evaluator calculates Precision@k, Recall@k, MRR and nDCG@k from labelled relevance grades. Results depend on the quality and consistency of the relevance judgements supplied.
+Cohen's kappa handles two annotators. Nominal agreement is the default. Linear and quadratic weighted variants require an explicit category order and are intended for ordinal labels. Fleiss' kappa handles fixed-size multi-rater panels. Reports include raw/expected agreement and label prevalence because kappa is sensitive to marginals.
 
-## Annotation agreement
+## Dataset integrity
 
-The measurement module reports Cohen's kappa for two annotators and Fleiss' kappa for a fixed number of annotators per item. Raw agreement is also shown because kappa can be sensitive to class prevalence and marginal distributions. The implementation is nominal, not weighted ordinal agreement.
+The group-aware splitter keeps records with the same group_id in one partition. It uses a deterministic greedy procedure and does not guarantee perfect class stratification. The validator checks group overlap, exact normalized text duplicates and near-duplicate candidates with a bounded pair scan. These checks cannot detect every semantic, temporal or entity-level leakage path.
 
 ## Classification benchmark
 
-Run `signalbench benchmark examples/datasets/ml_text_benchmark.json`. The benchmark reports Naive Bayes beside a majority baseline, per-class precision/recall/F1, macro/weighted averages, a confusion matrix and a Wilson interval for accuracy. The split is caller-supplied; exact text overlap is checked, but representativeness and leakage-free entity splitting are not certified.
+Run signalbench benchmark examples/datasets/ml_text_benchmark.json. SignalBench compares a multinomial Naive Bayes baseline with a majority-class baseline and reports accuracy, Wilson interval, per-class metrics, macro/weighted averages, confusion matrix and paired bootstrap interval for macro-F1.
 
-Do not quote synthetic benchmark metrics as real-world performance. A credible evaluation needs representative data, independent labels, documented split design, appropriate baselines and subgroup-error review.
+The caller supplies the holdout split. A bootstrap interval from a very small or imbalanced sample can be unstable. Do not quote synthetic benchmark metrics as evidence of real-world model performance. A credible evaluation needs representative data, independent labels, documented split design, group-aware separation and subgroup-error review.
+
+## Human adjudication
+
+The disagreement queue displays label votes and majority suggestions but does not silently turn a majority into the final decision. Ties remain unresolved until a reviewer records a final label and rationale. A later annotation reopens a previously adjudicated item.
 
 ## Performance
 
-Run `python scripts/benchmark_core.py --sizes 100 1000 5000` to measure response-evaluation throughput and peak traced Python allocations in the current environment. Compare results only when hardware, runtime and workload are documented.
+Run python scripts/benchmark_core.py --sizes 100 1000 5000 to measure response-evaluation throughput and peak traced Python allocations. Compare only runs with documented hardware, operating system, Python version and workload. The script is a local microbenchmark, not a production load test.
 
 ## Moderation and responsible use
 
-The keyword lexicon catches a few explicit sample phrases. It cannot reliably infer context, intent, sarcasm or emerging harmful language. It must not be used as an autonomous production moderation policy.
+The keyword lexicon catches only a few explicit sample phrases. It cannot reliably infer context, intent, sarcasm or emerging harmful language. It must not be used as an autonomous production moderation policy.
 
 ## ML baseline
 
-Naive Bayes is an educational CPU-friendly baseline, not a production decision system. Human review remains necessary for consequential outcomes.
+Naive Bayes is an educational, CPU-friendly baseline. It is useful for demonstrating an evaluation workflow, not for production decision-making. Human review remains necessary for consequential outcomes.

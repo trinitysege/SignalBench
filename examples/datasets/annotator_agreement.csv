@@ -1,0 +1,9 @@
+item_id,annotator,label
+item-001,reviewer-a,billing
+item-001,reviewer-b,billing
+item-002,reviewer-a,account
+item-002,reviewer-b,account
+item-003,reviewer-a,technical
+item-003,reviewer-b,billing
+item-004,reviewer-a,delivery
+item-004,reviewer-b,delivery
