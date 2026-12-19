@@ -1,0 +1,11 @@
+{
+  "query_id": "support-001",
+  "query": "reset account password",
+  "k": 3,
+  "results": [
+    {"document_id": "KB-101", "relevance": 3},
+    {"document_id": "KB-209", "relevance": 0},
+    {"document_id": "KB-110", "relevance": 2},
+    {"document_id": "KB-300", "relevance": 1}
+  ]
+}
