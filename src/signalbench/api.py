@@ -6,6 +6,7 @@ from . import core
 
 app = FastAPI(title="SignalBench API", version="0.1.0",
               description="Local AI data annotation and evaluation workflows")
+_classifier = None
 
 class ResponseRequest(BaseModel):
     prompt: str
@@ -35,6 +36,13 @@ class TicketRequest(BaseModel):
 
 class BatchResponseRequest(BaseModel):
     items: list[ResponseRequest] = Field(max_length=500)
+
+class MLTrainRequest(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=5000)
+    labels: list[str] = Field(min_length=1, max_length=5000)
+
+class MLPredictRequest(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=500)
 
 @app.get("/health")
 def health():
@@ -81,3 +89,19 @@ def workflow_route(request: TicketRequest):
 @app.post("/v1/analytics/summary")
 def analytics(request: dict[str, Any]):
     return core.analytics_summary(request.get("records", []))
+
+@app.post("/v1/ml/train")
+def ml_train(request: MLTrainRequest):
+    global _classifier
+    if len(request.texts) != len(request.labels):
+        raise HTTPException(status_code=422, detail="texts and labels must have equal length")
+    _classifier = core.NaiveBayesTextClassifier().fit(request.texts, request.labels)
+    return {"status": "trained", "training_records": len(request.texts),
+            "class_count": len(_classifier.labels), "vocabulary_size": len(_classifier.vocabulary),
+            "notice": "In-memory baseline model; retrain after restarting the API."}
+
+@app.post("/v1/ml/predict")
+def ml_predict(request: MLPredictRequest):
+    if _classifier is None:
+        raise HTTPException(status_code=409, detail="Train the model first using POST /v1/ml/train")
+    return {"predictions": [{"text": text, "label": _classifier.predict(text)} for text in request.texts]}
