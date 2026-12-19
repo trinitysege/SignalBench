@@ -1,0 +1,8 @@
+{
+  "tickets": [
+    {"ticket_id": "Q-301", "subject": "Duplicate card payment", "text": "Please refund the duplicate charge."},
+    {"ticket_id": "Q-302", "subject": "Application error", "text": "The mobile app crashes when I open it."},
+    {"ticket_id": "Q-303", "subject": "Account locked", "text": "I cannot log in after resetting my password."},
+    {"ticket_id": "Q-304", "subject": "Shipment status", "text": "Tracking has not updated for three days."}
+  ]
+}
