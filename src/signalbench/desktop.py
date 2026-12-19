@@ -1,4 +1,4 @@
-"""Tkinter desktop workbench: eight practical evaluation workflows."""
+"""Tkinter desktop workbench: nine practical evaluation workflows."""
 import json
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -13,7 +13,20 @@ EXAMPLES = {
     "Chatbot Tests": {"response": "I can help you reset your password in Settings.", "required": ["reset your password"], "forbidden": ["send me your password"], "max_words": 40},
     "Workflow": {"ticket": {"ticket_id": "T-104", "subject": "Payment charged twice", "text": "Please refund the duplicate invoice."}},
     "Analytics": {"records": [{"score": 92, "status": "pass"}, {"score": 61, "status": "review"}, {"score": 88, "status": "pass"}]},
+    "ML Baseline": {
+        "train_texts": ["invoice refund payment", "subscription renewal invoice", "login password account", "reset account password", "app crash error", "bug broken application"],
+        "train_labels": ["billing", "billing", "account", "account", "technical", "technical"],
+        "test_texts": ["refund invoice", "password login", "application crash"],
+        "test_labels": ["billing", "account", "technical"]
+    },
 }
+
+def run_ml_demo(payload):
+    model = core.NaiveBayesTextClassifier().fit(payload["train_texts"], payload["train_labels"])
+    return {"vocabulary_size": len(model.vocabulary),
+            "evaluation": model.evaluate(payload["test_texts"], payload["test_labels"]),
+            "notice": "Synthetic labelled examples; illustrative baseline only."}
+
 RUNNERS = {
     "Annotation": lambda x: core.suggest_label(x["text"]),
     "Response QA": lambda x: core.evaluate_response(x["prompt"], x["response"], x.get("reference_terms", []), x.get("prohibited_terms", [])),
@@ -23,6 +36,7 @@ RUNNERS = {
     "Chatbot Tests": lambda x: core.run_chatbot_tests(x["response"], x.get("required", []), x.get("forbidden", []), x.get("max_words", 200)),
     "Workflow": lambda x: core.route_ticket(x["ticket"]),
     "Analytics": lambda x: core.analytics_summary(x["records"]),
+    "ML Baseline": run_ml_demo,
 }
 
 class SignalBenchApp:
