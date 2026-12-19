@@ -1,0 +1,6 @@
+ticket_id,text,expected_label
+T-101,"I was charged twice for my subscription invoice",billing
+T-102,"The mobile app crashes when I open settings",technical
+T-103,"I cannot sign in because my account is locked",account
+T-104,"My delivery tracking number is not updating",delivery
+T-105,"Please refund the duplicate payment",billing
