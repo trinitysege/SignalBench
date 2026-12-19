@@ -1,0 +1,18 @@
+{
+  "train_texts": [
+    "invoice refund payment charge",
+    "subscription renewal invoice",
+    "login password account locked",
+    "reset account sign in password",
+    "app crash error loading",
+    "bug and broken application",
+    "delivery tracking package missing",
+    "shipment courier status"
+  ],
+  "train_labels": [
+    "billing", "billing", "account", "account",
+    "technical", "technical", "delivery", "delivery"
+  ],
+  "test_texts": ["refund invoice", "password login", "application crash", "tracking package"],
+  "test_labels": ["billing", "account", "technical", "delivery"]
+}
