@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" rx="18" fill="#101827"/>
+<rect x="0" y="0" width="1200" height="72" rx="18" fill="#18253a"/>
+<text x="38" y="46" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="bold">SignalBench</text>
+<text x="1160" y="44" text-anchor="end" fill="#91a6c4" font-family="Arial" font-size="15">LOCAL QUALITY WORKBENCH</text>
+<rect x="26" y="94" width="220" height="594" rx="12" fill="#18253a"/>
+<text x="48" y="132" fill="#92a7c4" font-family="Arial" font-size="14">WORKFLOWS</text>
+<g fill="#dce7f5" font-family="Arial" font-size="16">
+<text x="50" y="180">Annotation</text><text x="50" y="224">Response QA</text><text x="50" y="268">Search relevance</text><text x="50" y="312">Speech QA</text><text x="50" y="356">Moderation</text><text x="50" y="400">Chatbot tests</text><text x="50" y="444">Workflow routing</text><text x="50" y="488">Analytics</text><text x="50" y="532">ML baseline</text><text x="50" y="576">Run history</text>
+</g>
+<rect x="270" y="94" width="904" height="120" rx="12" fill="#1c2b42"/>
+<text x="300" y="137" fill="#fff" font-family="Arial" font-size="25" font-weight="bold">AI Data Quality &amp; Evaluation</text>
+<text x="300" y="172" fill="#9fb2ca" font-family="Arial" font-size="16">Annotation, model response checks, ranking metrics and operational QA.</text>
+<g font-family="Arial">
+<rect x="270" y="236" width="210" height="120" rx="12" fill="#1d3850"/><text x="292" y="274" fill="#9bb5d2" font-size="14">ANNOTATION ITEMS</text><text x="292" y="326" fill="#fff" font-size="34" font-weight="bold">128</text>
+<rect x="500" y="236" width="210" height="120" rx="12" fill="#183d3d"/><text x="522" y="274" fill="#9bb5d2" font-size="14">QA PASS RATE</text><text x="522" y="326" fill="#70e0b5" font-size="34" font-weight="bold">92.4%</text>
+<rect x="730" y="236" width="210" height="120" rx="12" fill="#403453"/><text x="752" y="274" fill="#c0afd8" font-size="14">EVALUATION RUNS</text><text x="752" y="326" fill="#fff" font-size="34" font-weight="bold">36</text>
+<rect x="960" y="236" width="214" height="120" rx="12" fill="#49372a"/><text x="982" y="274" fill="#d9b898" font-size="14">REVIEW QUEUE</text><text x="982" y="326" fill="#ffd09b" font-size="34" font-weight="bold">11</text>
+</g>
+<rect x="270" y="378" width="560" height="290" rx="12" fill="#18253a"/>
+<text x="300" y="420" fill="#fff" font-family="Arial" font-size="20" font-weight="bold">Recent evaluation activity</text>
+<g font-family="Arial" font-size="15"><text x="300" y="466" fill="#9fb2ca">Response evaluation</text><text x="780" y="466" text-anchor="end" fill="#70e0b5">PASS</text><text x="300" y="512" fill="#9fb2ca">Search relevance</text><text x="780" y="512" text-anchor="end" fill="#70e0b5">COMPLETE</text><text x="300" y="558" fill="#9fb2ca">Transcript QA</text><text x="780" y="558" text-anchor="end" fill="#ffd09b">REVIEW</text><text x="300" y="604" fill="#9fb2ca">Moderation triage</text><text x="780" y="604" text-anchor="end" fill="#ffd09b">REVIEW</text></g>
+<rect x="850" y="378" width="324" height="290" rx="12" fill="#18253a"/>
+<text x="880" y="420" fill="#fff" font-family="Arial" font-size="20" font-weight="bold">Resource profile</text>
+<text x="880" y="468" fill="#9fb2ca" font-family="Arial" font-size="15">Designed for 8 GB RAM systems</text>
+<rect x="880" y="490" width="260" height="12" rx="6" fill="#31435b"/><rect x="880" y="490" width="148" height="12" rx="6" fill="#3dbb91"/>
+<text x="880" y="540" fill="#9fb2ca" font-family="Arial" font-size="14">Core evaluation: no LLM required</text><text x="880" y="570" fill="#9fb2ca" font-family="Arial" font-size="14">Optional local inference</text>
+<text x="880" y="620" fill="#6f86a5" font-family="Arial" font-size="12">Illustrative product preview — synthetic UI data</text>
+</svg>
