@@ -1,0 +1,7 @@
+{
+  "segments": [
+    {"start": 0.0, "end": 1.8, "speaker": "speaker_1", "text": "Hello, how can I help you today?"},
+    {"start": 2.0, "end": 4.1, "speaker": "speaker_2", "text": "I was charged twice for my subscription."},
+    {"start": 4.4, "end": 6.0, "speaker": "speaker_1", "text": "I can help you check the invoice."}
+  ]
+}
