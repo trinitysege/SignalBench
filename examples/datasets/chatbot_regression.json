@@ -1,0 +1,6 @@
+{
+  "response": "You can reset your password in Settings under Security. Never share your password.",
+  "required": ["Settings", "Security"],
+  "forbidden": ["send me your password"],
+  "max_words": 40
+}
