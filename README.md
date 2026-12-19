@@ -4,7 +4,7 @@
 
 ![SignalBench desktop application running](docs/screenshots/signalbench-desktop.webp)
 
-*Screenshot of the original running workbench. The 0.3 desktop build adds Agreement & QA, Benchmark & Experiments and Human Adjudication tabs.*
+*Live SignalBench 0.3 desktop screenshot. The full tab bar includes Agreement & QA, Benchmark & Experiments and Human Adjudication; the Human Adjudication workspace is open.*
 
 SignalBench combines practical review workflows in one Python desktop application and REST API. The deterministic core is designed for an 8 GB RAM laptop and does not require a GPU or local LLM. Optional Ollama inference remains separate.
 
